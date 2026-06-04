@@ -4,42 +4,48 @@
 @source "../.flowbite-react/class-list.json";
 */
 
+@custom-variant dark (&:where(.dark, .dark *));
+
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #FFFDFD;
+  --foreground: #4E545C;
 
-  /* Custom Theme Variables */
-  --skyblue: #00bad1;
-  --gray: #e2e2e2;
-  --blue: #0d3c5e;
+  /* Custom Theme Variables - Pastel Theme */
+  --skyblue: #99E1D9; /* Soft pastel turquoise */
+  --gray: #F0E6DF;    /* Soft warm light gray */
+  --blue: #A9DEF9;    /* Baby blue */
 
-  --purple: #FDE5E9;
+  --purple: #F3EAFE;  /* Soft lavender-pink */
 
-  --orange: #ff9f43;
-  --pink: #ffe2e3;
+  --orange: #FFD3B6;  /* Soft peach */
+  --pink: #FFE5EC;    /* Very soft pink */
 
-  --backdrop: #21212180;
-  --shadow: #00000014;
+  --backdrop: #4E545C40;
+  --shadow: #00000008;
 
-  --border: #D1D0D4;
+  --border: #E8ECEF;
 
-  --black: #000000;
+  --black: #2D3748;   /* Dark slate (soft charcoal instead of harsh black) */
   --white: #FFFFFF;
-  --bg-main: #F8F8F8;
+  --bg-main: #FAFAF9;  /* Soft off-white */
 
-  --text-primary: #333333;
-  --text-secondary: #838383;
-  --text-disabled: #B6B7BB;
+  --text-primary: #4E545C;    /* Soft charcoal */
+  --text-secondary: #7D848C;  /* Medium soft gray */
+  --text-disabled: #C3C7CD;
 
-  --primary: #9F2F48;
+  --primary: #FBC8D4;         /* Soft pastel pink */
+  --primary-100: #FBC8D433;
+  --primary-200: #E5A8B6;
 
-  --secondary: #00796B;
+  --secondary: #D8B4F8;       /* Soft lavender */
+  --secondary-100: #D8B4F833;
 
-  --success: #34C759;
+  --success: #A8E6CF;         /* Soft mint green */
 
-  --danger: #FF0000;
+  --danger: #FF8B94;          /* Soft rose red */
 
-  --warning: #DF8A00;
+  --warning: #FFD97D;         /* Soft gold yellow */
 }
 
 @theme {
@@ -73,14 +79,74 @@
   --color-danger: var(--danger);
 
   --color-warning: var(--warning);
+
+  /* Override default Tailwind colors to match pastel theme */
+  --color-violet-50: var(--primary-100);
+  --color-violet-500: var(--primary-200);
+  --color-violet-600: var(--primary);
+  --color-violet-700: var(--primary-200);
+  
+  --color-indigo-600: var(--secondary);
+  --color-indigo-700: var(--secondary-100);
 }
 
+/* Storefront Theme Overrides (Emerald Green & Gold) */
+.theme-storefront {
+  --primary: #046A38;         /* Rich Emerald Green */
+  --primary-100: #F0F7F4;
+  --primary-200: #03522C;
+  
+  --secondary: #D4AF37;       /* Metallic Gold */
+  --secondary-100: #FAF4E0;
+  
+  --color-violet-50: #F0F7F4;
+  --color-violet-100: #046A3815;
+  --color-violet-500: #03522C;
+  --color-violet-600: #046A38;   /* Map violet-600 (primary) to Emerald Green! */
+  --color-violet-700: #03522C;
+  
+  --color-indigo-600: #D4AF37;   /* Map indigo-600 (secondary) to Gold! */
+  --color-indigo-700: #C5A028;
+}
+
+/* Button contrast scoped for Admin (Pastel Theme) */
+.theme-admin .bg-violet-600.text-white,
+.theme-admin .bg-indigo-600.text-white,
+.theme-admin .bg-primary.text-white,
+.theme-admin .bg-secondary.text-white {
+  color: #2D3748 !important; /* Soft charcoal for readability on light pastels */
+  font-weight: 700;
+}
+
+.theme-admin .bg-violet-600.text-white:hover,
+.theme-admin .bg-indigo-600.text-white:hover,
+.theme-admin .bg-primary.text-white:hover,
+.theme-admin .bg-secondary.text-white:hover {
+  color: #1A202C !important;
+}
+
+/* Button contrast scoped for Storefront Gold buttons */
+.theme-storefront .bg-indigo-600.text-white,
+.theme-storefront .bg-secondary.text-white {
+  color: #2D3748 !important; /* Soft charcoal on gold for readability */
+  font-weight: 700;
+}
+
+.theme-storefront .bg-indigo-600.text-white:hover,
+.theme-storefront .bg-secondary.text-white:hover {
+  color: #1A202C !important;
+}
+
+
+/* Commented out prefers-color-scheme: dark to force light theme
 @media (prefers-color-scheme: dark) {
   :root {
     --background: #0a0a0a;
     --foreground: #ededed;
   }
 }
+*/
+
 
 body {
   background: var(--background);

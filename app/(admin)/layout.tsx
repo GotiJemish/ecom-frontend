@@ -23,7 +23,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
 
   if (loading || !isAuthenticated || !isAdmin) {
     return (
-      <div className="flex h-screen items-center justify-center bg-zinc-950 text-zinc-50">
+      <div className="flex h-screen items-center justify-center bg-bg-main text-text-primary">
         <div className="h-10 w-10 animate-spin rounded-full border-4 border-violet-500 border-t-transparent" />
       </div>
     );
