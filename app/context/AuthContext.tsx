@@ -35,7 +35,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   const [loading, setLoading] = useState(true);
 
   // API base URL - adjust if host is different, default to 127.0.0.1:8000
-  const API_URL = 'http://127.0.0.1:8000';
+  const API_URL = process.env.NEXT_PUBLIC_API_URL;
 
   useEffect(() => {
     // Load token and user from localStorage on initialization
