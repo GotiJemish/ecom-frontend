@@ -1,15 +1,78 @@
 @import "tailwindcss";
+/* Commented out until flowbite-react is installed via 'npm install'
+@import "flowbite-react/plugin/tailwindcss";
+@source "../.flowbite-react/class-list.json";
+*/
 
 :root {
   --background: #ffffff;
   --foreground: #171717;
+
+  /* Custom Theme Variables */
+  --skyblue: #00bad1;
+  --gray: #e2e2e2;
+  --blue: #0d3c5e;
+
+  --purple: #FDE5E9;
+
+  --orange: #ff9f43;
+  --pink: #ffe2e3;
+
+  --backdrop: #21212180;
+  --shadow: #00000014;
+
+  --border: #D1D0D4;
+
+  --black: #000000;
+  --white: #FFFFFF;
+  --bg-main: #F8F8F8;
+
+  --text-primary: #333333;
+  --text-secondary: #838383;
+  --text-disabled: #B6B7BB;
+
+  --primary: #9F2F48;
+
+  --secondary: #00796B;
+
+  --success: #34C759;
+
+  --danger: #FF0000;
+
+  --warning: #DF8A00;
 }
 
-@theme inline {
+@theme {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
+
+  /* Map custom colors to Tailwind classes */
+  --color-skyblue: var(--skyblue);
+  --color-gray: var(--gray);
+  --color-blue: var(--blue);
+  --color-purple: var(--purple);
+  --color-orange: var(--orange);
+  --color-pink: var(--pink);
+  
+  --color-border-custom: var(--border);
+
+  --color-bg-main: var(--bg-main);
+  
+  --color-text-primary: var(--text-primary);
+  --color-text-secondary: var(--text-secondary);
+  --color-text-disabled: var(--text-disabled);
+
+  --color-primary: var(--primary);
+
+  --color-secondary: var(--secondary);
+
+  --color-success: var(--success);
+
+  --color-danger: var(--danger);
+
+  --color-warning: var(--warning);
 }
 
 @media (prefers-color-scheme: dark) {
